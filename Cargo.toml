@@ -1,0 +1,22 @@
+[package]
+name = "klavesnik"
+version = "0.1.0"
+edition = "2024"
+description = "Napíše text za tebe, v tempu a s překlepy, které si nastavíš."
+
+[dependencies]
+eframe = "0.38.0"
+enigo = "0.6.1"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+rand = "0.10.5"
+rand_distr = "0.6.0"
+xcap = "0.10.0"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.101.0", features = ["Win32_UI_Input_KeyboardAndMouse"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
